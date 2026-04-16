@@ -1,5 +1,28 @@
+"use client";
+
 import { Mail, ExternalLink, Code2, Palette, Globe, Cpu, Code, User, Send, Terminal, Download } from "lucide-react";
 import Image from "next/image";
+import { motion } from "framer-motion";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.6, ease: "easeOut" }
+};
+
+const staggerContainer = {
+  initial: {},
+  whileInView: { transition: { staggerChildren: 0.1 } },
+  viewport: { once: true, margin: "-100px" }
+};
+
+const scaleIn = {
+  initial: { opacity: 0, scale: 0.9 },
+  whileInView: { opacity: 1, scale: 1 },
+  viewport: { once: true, margin: "-50px" },
+  transition: { duration: 0.5, ease: "easeOut" }
+};
 
 export default function Home() {
   const projects = [
@@ -69,7 +92,17 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="flex flex-col flex-1 relative">
+      {/* Animated gradient background */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-background" />
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '6s', animationDelay: '1s' }} />
+          <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '5s', animationDelay: '2s' }} />
+        </div>
+      </div>
+      <div className="relative z-10">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-card">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -94,7 +127,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="min-h-screen flex items-center justify-center pt-20">
-        <div className="max-w-6xl mx-auto px-6 py-20 text-center">
+        <motion.div className="max-w-6xl mx-auto px-6 py-20 text-center" {...fadeInUp}>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-card rounded-full mb-8">
             <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
             <span className="text-sm text-foreground/80">Available for work</span>
@@ -126,14 +159,14 @@ export default function Home() {
               <Mail size={24} />
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* About Section */}
       <section id="about" className="py-24 bg-card/30">
-        <div className="max-w-6xl mx-auto px-6">
+        <motion.div className="max-w-6xl mx-auto px-6" {...fadeInUp}>
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
+            <motion.div {...fadeInUp}>
               <h2 className="text-accent font-semibold mb-2 flex items-center gap-2">
                 <span className="text-2xl">👋</span> Hello, I&apos;m Jawa<span className="animate-pulse text-accent">|</span>
               </h2>
@@ -147,8 +180,8 @@ export default function Home() {
                 I specialize in building clean, responsive, and user-friendly websites. I am constantly learning new technologies to stay ahead of the curve and deliver the best possible results for my clients.
               </p>
              
-            </div>
-            <div className="relative">
+            </motion.div>
+            <motion.div className="relative" {...fadeInUp} transition={{ delay: 0.2 }}>
               <div className="aspect-square bg-card rounded-2xl p-8 flex items-center justify-center">
                 <div className="w-32 h-32 bg-accent/20 rounded-full flex items-center justify-center">
                   <div className="w-24 h-24 bg-accent/40 rounded-full flex items-center justify-center">
@@ -158,9 +191,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Projects Section */}
@@ -188,7 +221,7 @@ export default function Home() {
                 <p className="text-foreground/60 mb-4 text-sm">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag, tagIndex) => (
-                    <span key={tagIndex} className="px-3 py-1 bg-background/50 text-xs rounded-full text-foreground/70">
+                    <span key={tagIndex} className="px-3 py-1 bg-background/50 text-xs rounded-full text-accent font-medium border border-accent/30">
                       {tag}
                     </span>
                   ))}
@@ -232,7 +265,7 @@ export default function Home() {
 
       {/* Resume Section */}
       <section id="resume" className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
+        <motion.div className="max-w-6xl mx-auto px-6" {...fadeInUp}>
           <div className="flex items-center justify-between mb-12">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-wider">RESUME</h2>
@@ -243,28 +276,28 @@ export default function Home() {
               Download PDF
             </a>
           </div>
-          <div className="relative pl-8 border-l-2 border-card-hover space-y-12">
+          <motion.div className="relative pl-8 border-l-2 border-card-hover space-y-12" {...staggerContainer}>
             {experiences.map((exp, index) => (
-              <div key={index} className="relative">
+              <motion.div key={index} {...fadeInUp} className="relative">
                 <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-accent"></div>
                 <h4 className="text-xl font-semibold mb-1">{exp.title}</h4>
                 <p className="text-accent text-sm font-medium mb-2">{exp.company} | {exp.period}</p>
                 <p className="text-foreground/70">{exp.description}</p>
-              </div>
+              </motion.div>
             ))}
-            <div className="relative">
+            <motion.div {...fadeInUp} className="relative">
               <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-card-hover border-2 border-accent"></div>
               <h4 className="text-xl font-semibold mb-1">{education.degree}</h4>
               <p className="text-accent text-sm font-medium mb-2">{education.school} | {education.period}</p>
               <p className="text-foreground/70">{education.description}</p>
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Contact Section */}
       <section id="contact" className="py-24">
-        <div className="max-w-2xl mx-auto px-6">
+        <motion.div className="max-w-2xl mx-auto px-6" {...fadeInUp}>
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-wider">Get In Touch</h2>
             <div className="w-24 h-1 bg-accent mt-3 mx-auto"></div>
@@ -294,14 +327,16 @@ export default function Home() {
                 className="w-full px-6 py-4 bg-black border border-white/20 text-foreground placeholder-foreground/50 focus:outline-none focus:border-accent transition-colors resize-none"
               />
             </div>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               type="submit"
               className="px-12 py-4 bg-accent text-background font-bold uppercase tracking-wider hover:bg-accent-dark transition-colors shadow-[0_0_20px_rgba(74,222,128,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.5)]"
             >
               Send Message
-            </button>
+            </motion.button>
           </form>
-        </div>
+        </motion.div>
       </section>
 
       {/* Footer */}
@@ -318,6 +353,7 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
